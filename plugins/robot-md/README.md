@@ -22,7 +22,7 @@ Declaration doesn't enforce anything. Physical limits are meant to be enforced i
 
 ## Data
 
-This plugin sends nothing anywhere by itself. Registry commands, which the `rrf-registry` skill runs only after you agree, publish a robot record at `rcan.dev/r/<rrn>` under CC0. See the [privacy policy](https://robotmd.dev/privacy/).
+This plugin sends nothing anywhere by itself. Registry commands, which the `rrf-registry` skill runs only after you agree, publish a robot record at `https://robotregistryfoundation.org/r/<rrn>` under CC0. See the [privacy policy](https://robotmd.dev/privacy/).
 
 ## Keeping copies in sync
 
