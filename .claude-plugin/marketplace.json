@@ -9,18 +9,17 @@
   "plugins": [
     {
       "name": "graft-robotics",
-      "version": "0.5.0",
-      "description": "Graft Robotics v0.5.0 deterministic ROS 2 pre-flight boundary, ISO 10218:2025 / EU 2023/1230 compliance suite, and interactive Workbench MCP App for Claude Code, Antigravity, Codex, Gemini, Apple MLX, and local Gemma 4. Includes 19 MCP tools, 7 playbooks (incl. /ros2-compliance-audit & /remote-shop-onboarding), 4 fail-closed form elicitations, 5 live resources, 6-family Hand HAL, and Rust graft-core + MuJoCo 4.0.1 physics.",
+      "version": "0.6.1",
+      "description": "Graft Robotics' robot-gate for Claude Code: a deterministic swept-path pre-flight check on each proposed move, Ed25519-signed ROBOT.md cells, signed change records and offline evidence packs, with the Workbench as an MCP App. Starts in read-only L0_OBSERVE. Software checks only: no PL/SIL credit; a hardwired ISO 13850 E-stop is still required.",
       "author": {
-        "name": "Craig Merry"
+        "name": "Graft Robotics"
       },
       "category": "development",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/craigm26/antigravity-plugins.git",
-        "path": "plugins/graft-robotics"
+        "source": "github",
+        "repo": "craigm26/robot-gate"
       },
-      "homepage": "https://graftrobotics.ai"
+      "homepage": "https://graftrobotics.ai/connect/"
     },
     {
       "name": "robot-md",
