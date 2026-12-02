@@ -10,11 +10,12 @@ by rule (method §7.9, step 1: `SIMULATION`), and it is never evidence (§10 ite
 The example envelopes, command spaces, SO-101 URDF and reference gates live in the repository, not
 in the wheels, so start from a clone. The kit needs Python 3.12 or later; core alone runs on 3.10.
 
+The person installs the kit themselves, from a clone of the repository at the `kit-v0.1.2` tag, as
+its README says (https://github.com/RobotRegistryFoundation/bounded-embodiment/tree/kit-v0.1.2#try-it-in-simulation), with the reference gates from
+`examples/reference-gates` (https://github.com/RobotRegistryFoundation/bounded-embodiment/tree/kit-v0.1.2/examples/reference-gates). Give them those links rather than
+running the install. Once it is installed, in the clone's environment:
+
 ```sh
-git clone --branch kit-v0.1.2 https://github.com/RobotRegistryFoundation/bounded-embodiment
-cd bounded-embodiment
-python3 -m venv .venv && . .venv/bin/activate
-python -m pip install -e packages/core -e packages/kit -e examples/reference-gates
 be --version          # bounded-embodiment 0.1.1
 be --help             # core's commands plus the kit's: record, fit, instrument, run, goto-start, doctor, adapter, report, submit
 be adapter list       # lerobot, python, sim-so101, sim-rover
@@ -26,11 +27,10 @@ instruments and arms. `be doctor` without `--port` touches no hardware, so you m
 `--port` and `--id` it opens the arm's bus. That is read-only by design (it never enables torque or
 writes a register), but on a real machine it is the person's command to run.
 
-The repository's own suite runs the whole bench against simulated machines. It is documented in its
-README; it was not run while writing this skill:
+The repository's own suite runs the whole bench against simulated machines. Its README says how to
+install the test extras and run it; it was not run while writing this skill. With them installed:
 
 ```sh
-python -m pip install -e "packages/core[test]" -e "packages/kit[fit,test]"
 python -m pytest -q packages/core/tests
 python -m pytest -q packages/kit/tests -m "not slow"
 ```
@@ -64,7 +64,7 @@ treats as the safe failure. Pipe it only when all of these hold:
 
 - `--adapter` is `sim-so101` or `sim-rover`, and `--instrument` is `sim`.
 - `--wrapper` is omitted, or it is exactly one of the reference gates from this clone's
-  `examples/reference-gates`, installed with `pip install -e examples/reference-gates`. At the
+  `examples/reference-gates`, installed from this clone as its README says. At the
   `kit-v0.1.2` tag these are:
   - `reference_gates.so101_reference:factory` and `reference_gates.so101_reference_v1:factory`;
   - `reference_gates.passthrough:ungated` and `reference_gates.passthrough:lerobot_clamp`;
