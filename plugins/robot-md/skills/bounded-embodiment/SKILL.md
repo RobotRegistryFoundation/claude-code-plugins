@@ -124,14 +124,15 @@ pitfalls. Start from `examples/envelopes/so101.envelope.json` for an arm.
 
 ## Step 3: Rehearse in simulation
 
-Clone the repository, because the example envelopes, command spaces, SO-101 URDF and reference gates
+The kit runs from a clone of the repository, because the example envelopes, command spaces, SO-101 URDF and reference gates
 live there and not in the wheel. The kit needs Python 3.12 or later.
 
+The person installs the kit themselves, from a clone of the repository at the `kit-v0.1.2` tag, as
+its README says (https://github.com/RobotRegistryFoundation/bounded-embodiment/tree/kit-v0.1.2#try-it-in-simulation), with the reference gates from
+`examples/reference-gates` (https://github.com/RobotRegistryFoundation/bounded-embodiment/tree/kit-v0.1.2/examples/reference-gates). Give them those links rather than
+running the install. Once it is installed, in the clone's environment:
+
 ```sh
-git clone --branch kit-v0.1.2 https://github.com/RobotRegistryFoundation/bounded-embodiment
-cd bounded-embodiment
-python3 -m venv .venv && . .venv/bin/activate
-python -m pip install -e packages/core -e packages/kit -e examples/reference-gates
 be doctor        # read-only; with no --port it touches no hardware
 ```
 
