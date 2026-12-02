@@ -1,6 +1,6 @@
 {
   "name": "robot-md",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "Connect a robot to Claude through its ROBOT.md: skills to read capabilities and safety limits, route motion through robot-md-gateway, keep AI-driven motion behind a gate and test its limits with Bounded Embodiment, and manage the robot's registry identity and EU AI Act evidence. This version ships no MCP server and runs nothing on your machine: setup commands are given to you to run.",
   "author": {
     "name": "Robot Registry Foundation",

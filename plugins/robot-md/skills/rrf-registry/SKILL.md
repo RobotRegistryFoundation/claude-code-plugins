@@ -19,7 +19,7 @@ CLI (`pip install 'robot-md[hardware]'`), which the `using-robot-md` skill cover
 ## Ground rules
 
 - **Registry records are public.** A registration publishes the robot's name, manufacturer, model,
-  firmware version, RCAN version and public signing key at `https://rcan.dev/r/<rrn>` under CC0.
+  firmware version, RCAN version and public signing key at `https://robotregistryfoundation.org/r/<rrn>` under CC0.
   Before registering, confirm with the user that nothing in those fields is private, such as a
   person's name used as a robot name. The privacy policy is at https://robotmd.dev/privacy/.
 - **Mutating commands are the user's call.** `register`, `rotate-key`, `revoke-key`, `verify-tier`,
