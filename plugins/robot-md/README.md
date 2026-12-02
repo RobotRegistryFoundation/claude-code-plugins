@@ -7,7 +7,7 @@ The robot-md plugin connects a robot to Claude through the `ROBOT.md` at the roo
 | `using-robot-md` skill | Installs robot-md, reads the manifest, poses and calibrates the robot |
 | `bounded-embodiment` skill | Keeps AI-driven motion behind a gate, drafts envelopes, rehearses EV-03 and EV-10 in simulation, reads verdicts honestly |
 | `rrf-registry` skill | Registers the robot, rotates and revokes keys, proves manufacturer identity, emits and submits EU AI Act evidence |
-| `/robot-md:enable-dispatch` | Gives you the commands to set up robot-md-dispatcher, keeping its bearer token out of the conversation |
+| `/robot-md:enable-dispatch` | Gives you the commands to set up robot-md-gateway for remote dispatch, keeping its bearer token out of the conversation |
 
 ## The MCP server
 
@@ -19,7 +19,7 @@ Declaration doesn't enforce anything. Physical limits are meant to be enforced i
 
 ## Data
 
-This plugin sends nothing anywhere by itself. Registry commands, which the `rrf-registry` skill runs only after you agree, publish a robot record at `rcan.dev/r/<rrn>` under CC0. See the [privacy policy](https://robotmd.dev/privacy/).
+This plugin sends nothing anywhere by itself. Registry commands, which the `rrf-registry` skill runs only after you agree, publish a robot record at `robotregistryfoundation.org/r/<rrn>` under CC0. See the [privacy policy](https://robotmd.dev/privacy/).
 
 ## Keeping copies in sync
 
