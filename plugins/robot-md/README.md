@@ -1,20 +1,17 @@
 # robot-md (directory version)
 
-The robot-md plugin connects a robot to Claude through the `ROBOT.md` at the root of its workspace. This is the version listed in the Claude plugin directory: three skills and two commands, and no MCP server.
+The robot-md plugin connects a robot to Claude through the `ROBOT.md` at the root of its workspace. This is the version listed in the Claude plugin directory: three skills and one command, and no MCP server. It runs nothing on your machine and changes none of your files. The setup steps the skills describe (installing robot-md, `robot-md init`, the gateway service, a generated `CLAUDE.md`) are commands Claude gives you to run yourself.
 
 | Component | What it does |
 |---|---|
 | `using-robot-md` skill | Installs robot-md, reads the manifest, poses and calibrates the robot |
 | `bounded-embodiment` skill | Keeps AI-driven motion behind a gate, drafts envelopes, rehearses EV-03 and EV-10 in simulation, reads verdicts honestly |
 | `rrf-registry` skill | Registers the robot, rotates and revokes keys, proves manufacturer identity, emits and submits EU AI Act evidence |
-| `/robot-md:enable-dispatch` | Writes dispatcher config and bearer tokens without printing the token into the conversation |
-| `/robot-md:connect-server` | Says how to add the robot-md MCP server yourself |
+| `/robot-md:enable-dispatch` | Gives you the commands to set up robot-md-dispatcher, keeping its bearer token out of the conversation |
 
 ## The MCP server
 
-The skills expect the robot-md MCP server (manifest reads, read-only perception, and motion tools that send only to robot-md-gateway). It runs on your machine, next to the robot, so this version doesn't start it. Add it yourself as `/robot-md:connect-server` describes; installation is at https://docs.robotmd.dev/mcp/#two-servers.
-
-The full plugin, which starts the server for you and refuses a robot-md older than 2.0.1, is in the Robot Registry Foundation's marketplace: `/plugin marketplace add RobotRegistryFoundation/claude-code-plugins`, then `/plugin install robot-md@robotregistryfoundation`.
+The skills work best with the robot-md MCP server (manifest reads, read-only perception, and motion tools that send only to robot-md-gateway). It runs on your machine, next to the robot, so this version doesn't include it. The full robot-md plugin, in the Robot Registry Foundation's marketplace, includes the server. Without it, the skills fall back to the `robot-md` CLI, which you run.
 
 ## Safety
 
@@ -26,4 +23,4 @@ This plugin sends nothing anywhere by itself. Registry commands, which the `rrf-
 
 ## Keeping copies in sync
 
-The skills and `commands/enable-dispatch.md` are copies of their canonical sources. Run `scripts/sync-robot-md.sh` from the repository root; CI fails when a copy drifts.
+The bounded-embodiment and rrf-registry skills are copies of their canonical sources. The using-robot-md skill and `commands/enable-dispatch.md` are this version's own: they give the user commands instead of running them or installing anything. Run `scripts/sync-robot-md.sh` from the repository root; CI fails when a copy drifts.
