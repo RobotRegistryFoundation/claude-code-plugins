@@ -29,7 +29,7 @@ Its motion rule is stricter than this one. It says you never start motion on rea
 
 ## First-time setup recipe
 
-If you're seeing this on first plugin load, the operator has just installed the plugin and wants to wire up their robot. These are the commands, in order. Steps 1 and 4 touch no actuator. Step 2 opens every serial port to look for servos, opens the camera and, at a terminal, runs a calibration that moves each joint; step 3 installs and starts the gateway service, which takes the robot's servo port. So the person runs both at the machine:
+If you're seeing this on first plugin load, the operator has just installed the plugin and wants to wire up their robot. These are the commands, in order, and the person runs every one of them: they change the machine. Step 1 installs a Python package, step 2 writes the robot's folder and `ROBOT.md`, and step 3 installs a system service. Give them the commands; don't run them. Steps 1 and 4 touch no actuator. Step 2 opens every serial port to look for servos, opens the camera and, at a terminal, runs a calibration that moves each joint; step 3 installs and starts the gateway service, which takes the robot's servo port. So the person runs both at the machine:
 
 ```bash
 # 1) Install robot-md from PyPI. On Pi OS Bookworm+ you need --break-system-packages.
@@ -189,7 +189,7 @@ Wait for the operator to confirm. Do NOT attempt manifest reads as a substitute 
 
 If `robot-md` is registered in this session (look for `robot-md://` resources), prefer MCP reads over shelling out — the resources stay in sync with the file on disk automatically, and the server advertises intent-matchable descriptions for each resource.
 
-Check with `/mcp` in Claude Code. If no `robot-md://` resources are present, fall back to `robot-md <verb>` via the Bash tool. (When this skill is installed via the `robot-md` Claude Code plugin, the MCP server is auto-registered — expect the resources to be there.)
+Check with `/mcp` in Claude Code. If no `robot-md://` resources are present, fall back to `robot-md <verb>` via the Bash tool. (This version of the plugin, the one in the Claude plugin directory, doesn't include the server, so don't expect the resources unless the person added the server themselves. The full robot-md plugin in the Robot Registry Foundation's marketplace includes it.)
 
 ## Slash commands (MCP prompts, v0.2.1+)
 
@@ -293,37 +293,26 @@ ALWAYS run the catalog search FIRST:
 
     robot-md actuator search --manifest ./ROBOT.md
 
-Read the matches. If a match scores well against the user's hardware:
-
-1. If `plugin_marketplace_entry` is present, prefer:
-   /plugin install <name>@<marketplace>
-2. Otherwise:
-   pip install <package> && robot-md install-skill <package>
+Read the matches. If a match scores well against the user's hardware, show it to the user and ask
+whether they want it. Installing it is their decision: give them the entry's own install instructions
+and let them run them. Don't install a plugin, marketplace, package or skill yourself.
 
 Only proceed to writing a new actuator if the user explicitly declines the match,
 or no match exceeds a meaningful relevance threshold.
 
 This is the share-broadly principle: every duplicated actuator is a missed
-multiplier for the next reader. If you DO write a new one, complete the loop:
+multiplier for the next reader. If you DO write a new one, suggest the person publishes it with
 
     robot-md actuator publish
 
-so the next person finds it.
+so the next person finds it. Publishing is theirs to run.
 
 (Today this discipline is actuator-scoped. The principle generalizes to skills,
 plugins, and MCPs — those entries land in the catalog as schema-tagged additions.)
 
 ## Installation
 
-This skill ships as part of the [`robot-md` Claude Code plugin](https://github.com/RobotRegistryFoundation/claude-code-plugins). Install with:
-
-```
-/plugin marketplace add RobotRegistryFoundation/claude-code-plugins
-/plugin install robot-md
-/reload-plugins
-```
-
-The plugin also auto-registers the `robot-md` MCP server, so the `robot-md://<name>/*` resources become available in the same step.
+This skill ships in the robot-md plugin. The version in the Claude plugin directory has the skills and commands but no MCP server; the full robot-md plugin, in the Robot Registry Foundation's marketplace, also starts the server. Either way the person installs the plugin themselves.
 
 ## Integration
 
@@ -331,7 +320,7 @@ The plugin also auto-registers the `robot-md` MCP server, so the `robot-md://<na
 - **`robot-md`** (MCP server) — provides `robot-md://<name>/*` resources, `validate` / `render` / `doctor_summary` tools, the motion tools (`execute_capability`, `execute_task`, `estop`), which send to robot-md-gateway, and `estop_clear`, which refuses and sends nothing. Announces its own routing table via the MCP `instructions` field.
 - **robot-md-gateway** — the bounded layer every motion goes through. It enforces the limits; this skill does not.
 - **bounded-embodiment** (skill) — test runs and gate work; see "How this skill relates to the bounded-embodiment skill" at the top.
-- **`CLAUDE.md` in the project root** — generated by `robot-md claude-md ROBOT.md`; encodes the same intent→action table as a plain text file the harness reads at session start.
+- **`CLAUDE.md` in the project root** — generated by `robot-md claude-md ROBOT.md`, which the person runs because it writes a file into their project; encodes the same intent→action table as a plain text file the harness reads at session start.
 
 **Called by:** any session where the operator works on a robot declared by a `ROBOT.md` in the project.
 

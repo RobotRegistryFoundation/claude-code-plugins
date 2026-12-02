@@ -21,9 +21,9 @@ pairs=(
   "$work/robot-md-mcp/.mcp.json|$DEST/.mcp.json"
   "$work/robot-md-mcp/scripts/start-mcp-server.py|$DEST/scripts/start-mcp-server.py"
   "plugins/bounded-embodiment/skills/bounded-embodiment|$DEST/skills/bounded-embodiment"
-  # The directory version: the same skills; rrf-registry's canonical copy is the full plugin's. Its enable-dispatch.md is its
-  # own (it gives the user the commands instead of running them), so it isn't synced.
-  "$work/robot-md-mcp/skills/using-robot-md|$DIR/skills/using-robot-md"
+  # The directory version: bounded-embodiment and rrf-registry (whose canonical copy is the full plugin's). Its
+  # using-robot-md skill and enable-dispatch.md are its own (they give the user commands instead of running or
+  # installing anything, and name the full plugin without its install command), so they aren't synced.
   "plugins/bounded-embodiment/skills/bounded-embodiment|$DIR/skills/bounded-embodiment"
   "$DEST/skills/rrf-registry|$DIR/skills/rrf-registry"
 )
