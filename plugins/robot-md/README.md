@@ -1,6 +1,11 @@
 # robot-md (directory version)
 
-The robot-md plugin connects a robot to Claude through the `ROBOT.md` at the root of its workspace. This is the version listed in the Claude plugin directory: three skills and one command, and no MCP server. It runs nothing on your machine and changes none of your files. The setup steps the skills describe (installing robot-md, `robot-md init`, the gateway service, a generated `CLAUDE.md`) are commands Claude gives you to run yourself.
+The robot-md plugin connects a robot to Claude through the `ROBOT.md` at the root of its workspace. This is the version listed in the Claude plugin directory: three skills and one command, and no MCP server. The setup steps the skills describe (installing robot-md, `robot-md init`, the gateway service, a generated `CLAUDE.md`) and anything that moves the robot are commands Claude gives you to run yourself.
+
+**What it can change.** Claude may run read-only checks (`robot-md doctor`, `robot-md validate`, `robot-md compliance status`). The `rrf-registry` skill also runs commands that change things, each only after it shows you the exact command and you agree:
+
+- on your machine: `robot-md register`, `rotate-key` and `request-apikey` write key files; `emit-*` writes signed artifacts under `compliance/`.
+- in the public registry: `register` creates the robot's public record, `rotate-key`, `verify-tier` and `--submit` change it, `unregister` removes it, and `revoke-key` revokes its key for good.
 
 | Component | What it does |
 |---|---|
@@ -19,7 +24,7 @@ Declaration doesn't enforce anything. Physical limits are meant to be enforced i
 
 ## Data
 
-This plugin sends nothing anywhere by itself. Registry commands, which the `rrf-registry` skill runs only after you agree, publish a robot record at `robotregistryfoundation.org/r/<rrn>` under CC0. See the [privacy policy](https://robotmd.dev/privacy/).
+This plugin sends nothing anywhere on its own. Registry commands, which the `rrf-registry` skill runs only after you agree, publish a robot record at `robotregistryfoundation.org/r/<rrn>` under CC0. See the [privacy policy](https://robotmd.dev/privacy/).
 
 ## Keeping copies in sync
 
