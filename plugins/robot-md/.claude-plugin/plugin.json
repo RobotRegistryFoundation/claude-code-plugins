@@ -1,6 +1,6 @@
 {
   "name": "robot-md",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "Connect a robot to Claude through its ROBOT.md: skills to read capabilities and safety limits, route motion through robot-md-gateway, keep AI-driven motion behind a gate and test its limits with Bounded Embodiment, and manage the robot's registry identity and EU AI Act evidence. This version ships no MCP server and runs nothing on your machine: setup commands are given to you to run.",
   "author": {
     "name": "Robot Registry Foundation",
@@ -10,7 +10,14 @@
   "homepage": "https://robotmd.dev",
   "repository": "https://github.com/RobotRegistryFoundation/claude-code-plugins",
   "license": "Apache-2.0",
-  "keywords": ["robotics", "robot-md", "embodied-ai", "safety", "bounded-embodiment", "robot-registry", "eu-ai-act"],
-  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "robotics",
+    "robot-md",
+    "embodied-ai",
+    "safety",
+    "bounded-embodiment",
+    "robot-registry",
+    "eu-ai-act"
+  ],
   "privacyPolicyUrl": "https://robotmd.dev/privacy/"
 }
