@@ -21,7 +21,6 @@
     "robot-registry",
     "eu-ai-act"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.robotmd.dev/mcp/",
   "supportUrl": "https://github.com/RobotRegistryFoundation/claude-code-plugins/issues",
   "privacyPolicyUrl": "https://robotmd.dev/privacy/"
