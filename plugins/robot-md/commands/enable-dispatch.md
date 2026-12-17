@@ -3,7 +3,7 @@ name: enable-dispatch
 description: Explain how to enable remote HTTP dispatch for this ROBOT.md robot with robot-md-gateway. Gives the user the commands to run; runs nothing itself.
 ---
 
-Remote dispatch goes through `robot-md-gateway`, which writes bearer tokens to the user's disk. (It replaced `robot-md-dispatcher`, which is now a deprecated package that only pulls in the gateway.) This version of the plugin runs nothing on the user's machine, so give the user the steps below and let them run each command themselves.
+Remote dispatch goes through `robot-md-gateway`, which writes bearer tokens to the user's disk. (It replaced `robot-md-dispatcher`, which is now a deprecated package that only pulls in the gateway.) This command runs nothing on the user's machine: give the user the steps below and let them run each command themselves.
 
 Tell the user, in this order:
 

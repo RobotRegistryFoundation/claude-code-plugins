@@ -12,7 +12,7 @@ You are helping an operator run `robot-md calibrate-intrinsic` to fill in a `nul
 The CLI drives state via a JSON session file. You poll it; don't guess.
 
 - `robot-md calibrate-intrinsic <ROBOT.md> --driver <id> --stream <name> --session-file <path>` — initializes the session, emits a printable checkerboard PNG next to the session file.
-- `--frame <image-file>` — add a captured frame; the CLI updates `coverage`, `frames_captured`, `next_hint`.
+- `--frame <path.png>` — add a captured frame; the CLI updates `coverage`, `frames_captured`, `next_hint`.
 - `--finalize` — solves and writes the intrinsic block back into ROBOT.md.
 
 Session-file shape:
@@ -49,7 +49,7 @@ Each `null intrinsic` warning names the driver + stream. Surface those warnings 
 robot-md calibrate-intrinsic <ROBOT.md> --driver <id> --stream <name> --session-file intrinsic.session.json
 ```
 
-This writes the 9x6 checkerboard as an image file next to the session file. Tell the operator to **print it on letter paper at 100% scale** (ruler-check: one square should be ~25 mm on the printout).
+This writes `checkerboard_9x6.png` next to the session file. Tell the operator to **print it on letter paper at 100% scale** (ruler-check: one square should be ~25 mm on the printout).
 
 ### 3. Capture loop
 
@@ -68,7 +68,7 @@ For each photo the operator captures, run:
 
 ```
 robot-md calibrate-intrinsic <ROBOT.md> --driver <id> --stream <name> \
-  --session-file intrinsic.session.json --frame <image-file>
+  --session-file intrinsic.session.json --frame <path.png>
 ```
 
 Then `cat intrinsic.session.json` to read `frames_captured` and `next_hint`. Narrate the progress ("6/8 captured") and coach if `next_hint` says detection failed (adjust angle, improve lighting, move closer or further).
